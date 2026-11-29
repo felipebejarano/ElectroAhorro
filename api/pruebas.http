@@ -1,0 +1,69 @@
+### 1. Estado de la API
+GET http://localhost:3001/
+
+### 2. Listar todos los productos
+GET http://localhost:3001/api/productos
+
+### 3. Filtrar productos por categoría
+GET http://localhost:3001/api/productos?categoria=climatizacion
+
+### 4. Obtener un producto existente (ID 1)
+GET http://localhost:3001/api/productos/1
+
+### 5. Error 404: producto que no existe
+GET http://localhost:3001/api/productos/9999
+
+### 6. Crear un producto válido (201)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "codigo": "EA009",
+  "nombre": "Sensor Crepuscular Inteligente",
+  "categoria": "iluminacion",
+  "precio": 58000,
+  "ahorro_mensual": 11000,
+  "stock": 15
+}
+
+### 7. Error 400: datos inválidos al crear producto
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "codigo": "",
+  "nombre": "",
+  "categoria": "",
+  "precio": -100,
+  "ahorro_mensual": -5,
+  "stock": -2
+}
+
+### 8. Modificar producto (ID 1)
+PUT http://localhost:3001/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED 12W (Pack x4) Actualizado",
+  "categoria": "iluminacion",
+  "precio": 46000,
+  "ahorro_mensual": 13000,
+  "stock": 25
+}
+
+### 9. Crear un pedido (201)
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "Andres Felipe Bejarano Narvaez",
+  "items": [
+    { "id": 1, "nombre": "Bombillo LED 12W (Pack x4)", "precio": 45000, "cantidad": 2 }
+  ]
+}
+
+### 10. Listar pedidos (200)
+GET http://localhost:3001/api/pedidos
+
+### 11. Eliminar producto (ID 1 o el de prueba)
+DELETE http://localhost:3001/api/productos/1
